@@ -482,11 +482,11 @@
         // 1) 점검표 시트 CSV (기존 설정 그대로)
         const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCGmQTOQd1DK4cmMzKU618FjIvvcwcSCgX3PBwtNF0i7_Q6aK3Hux-W56QCwAwNY7O2bff6zZ01RZm/pub?gid=359651245&single=true&output=csv";
 
-        // 2) 응답 시트 CSV (OSA 유효성 점검표_v1 의 Form_Responses 탭)
+        // 2) 응답 시트 CSV (OSA 유효성 점검표_v1 의 응답 탭)
         //    개선내용 · 대상 Lot · 점검 사진 표시용.
-        //    설정 방법: 파일 > 공유 > 웹에 게시 > Form_Responses 탭 선택 > CSV 로 게시 → 나온 URL을 아래에 붙여넣기
-        //    비워두면 팝업에는 항목/점검 정보만 표시되고 사진·개선내용은 표시되지 않습니다.
-        const FORM_CSV_URL = "";
+        //    주의: gid 가 없는 URL은 게시된 문서의 첫 번째 탭이 내려옵니다.
+        //    응답 탭(Form_Responses3)이 첫 번째 탭이 아니면 URL 뒤에 &gid=응답탭_gid 를 붙여주세요.
+        const FORM_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRCGmQTOQd1DK4cmMzKU618FjIvvcwcSCgX3PBwtNF0i7_Q6aK3Hux-W56QCwAwNY7O2bff6zZ01RZm/pub?output=csv";
 
         const PERIOD_LABELS = ['1주', '2주', '3주', '4주', '2달', '3달', '4달', '6달'];
         const DAY_MS = 1000 * 60 * 60 * 24;
@@ -1037,7 +1037,7 @@
             // 4. 개선대책 내용 (응답 시트)
             let improveBody;
             if (!formLoaded) {
-                improveBody = `<div class="rpt-empty">응답 시트가 연결되지 않아 개선내용·Lot 정보를 표시할 수 없습니다. (FORM_CSV_URL 설정 필요)</div>`;
+                improveBody = `<div class="rpt-empty">응답 시트가 연결되지 않아 개선내용·Lot 정보를 표시할 수 없습니다.</div>`;
             } else if (!ref) {
                 improveBody = `<div class="rpt-empty">등록된 개선대책 응답이 없습니다.</div>`;
             } else {
